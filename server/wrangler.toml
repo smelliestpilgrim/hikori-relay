@@ -1,0 +1,22 @@
+name = "hikori-relay"
+main = "worker.js"
+compatibility_date = "2026-12-07"
+
+# Workers AI binding — Whisper transcription on the Relay.
+[ai]
+binding = "AI"
+
+# D1 database. Create it first, then paste the id it prints:
+#   wrangler d1 create hikori-relay-db
+[[d1_databases]]
+binding = "DB"
+database_name = "hikori-relay-db"
+database_id = "REPLACE-ME-after-wrangler-d1-create"
+
+# Hourly retention cleanup (transcripts and replies kept 20 minutes).
+[triggers]
+crons = ["0 * * * *"]
+
+# The Bearer token is a SECRET, never a var:
+#   wrangler secret put RELAY_TOKEN
+# Generate one with:  openssl rand -hex 20   (40 chars)
