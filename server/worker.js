@@ -1150,6 +1150,7 @@ export default {
       // Schema before any read (audit fix, same as the fork):
       // device tables exist before any handler touches them.
       await ensureDeviceTables(env)
+      await cleanup(env)
       // Every handler is awaited: the live worker used to return
       // the bare promise, so a handler that rejected escaped
       // this catch entirely and the edge answered 1101 instead
